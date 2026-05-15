@@ -1,0 +1,5052 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f7f7;
+}
+
+.userDashPage {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8f7f7;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  transition: grid-template-columns 0.25s ease;
+}
+
+.userDashPage svg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SIDEBAR TOGGLE */
+
+.userDashPage.sidebarClosed {
+  grid-template-columns: 0 1fr;
+}
+
+.userDashPage.sidebarClosed .sidebar {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  min-height: 100vh;
+  background: #f6eeee;
+  border-right: 1px solid #ded8d8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease;
+}
+
+.sidebarLogo {
+  padding: 32px 26px 34px;
+  text-align: center;
+}
+
+.logoText {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 56px;
+  line-height: 0.8;
+  letter-spacing: 7px;
+  font-weight: 900;
+  color: #3a2822;
+}
+
+.logoText span {
+  color: #a86f4d;
+}
+
+.sidebarLogo p {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  font-weight: 900;
+  color: #5d5451;
+}
+
+.sidebarNav {
+  display: grid;
+  gap: 12px;
+  padding: 0 26px;
+}
+
+.sidebarNav button {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  text-align: left;
+  color: #111111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  transition: 0.2s ease;
+}
+
+.sidebarNav button:hover,
+.sidebarNav button.activeSideLink {
+  background: #ffffff;
+  color: #7b431d;
+  font-weight: 700;
+}
+
+.sidebarNav svg {
+  color: #7b431d;
+  stroke-width: 2.3;
+  flex-shrink: 0;
+}
+
+.sidebarPromo {
+  margin: 40px 22px 45px;
+  min-height: 215px;
+  border: 2px solid #111111;
+  border-radius: 10px;
+  padding: 20px;
+  background: #fffdfd;
+}
+
+.sidebarPromo h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sidebarPromo svg {
+  color: #7b431d;
+  stroke-width: 2.3;
+  flex-shrink: 0;
+}
+
+.sidebarPromo p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+
+.sidebarPromo button {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: #a86f4d;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebarPromo button:hover {
+  background: #8e5b3e;
+}
+
+.logoutButton {
+  height: 58px;
+  width: 100%;
+  border: none;
+  background: #bfb2b2;
+  color: #ffffff;
+  font-size: 21px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logoutButton svg {
+  color: #7b431d;
+  stroke-width: 2.3;
+}
+
+/* MAIN */
+
+.dashboardMain {
+  min-width: 0;
+  padding: 30px 38px 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 34px;
+}
+
+.pageTitle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pageTitle h1 {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.menuButton {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.menuButton:hover {
+  background: #f6eeee;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.searchBox {
+  width: 360px;
+  height: 50px;
+  border: 2px solid #111111;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 16px;
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  background: transparent;
+}
+
+.notificationButton {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.notificationButton::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  background: #111111;
+  border-radius: 50%;
+}
+
+.notificationButton svg {
+  color: #111111;
+  stroke-width: 2.4;
+}
+
+.profileBox {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f3b7c5;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+/* DASHBOARD GRID */
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(520px, 1.2fr) minmax(360px, 0.9fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.createCard,
+.upcomingCard,
+.statCard,
+.recommendationBox,
+.recentBox,
+.helpCard,
+.contactStrip {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* TOP CARDS */
+
+.createCard {
+  height: 245px;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  overflow: hidden;
+}
+
+.createText {
+  padding: 24px;
+}
+
+.createIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f7dede;
+  color: #a86f4d;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.createIcon svg {
+  stroke-width: 2.4;
+}
+
+.createText h2 {
+  font-size: 21px;
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.createText p {
+  font-size: 15px;
+  line-height: 1.3;
+  color: #333333;
+  margin-bottom: 18px;
+}
+
+.primaryButton {
+  border: none;
+  background: #a86f4d;
+  color: #ffffff;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: #8e5b3e;
+}
+
+.createCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upcomingCard {
+  height: 245px;
+  padding: 18px 20px;
+}
+
+.cardHeader {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #8c8c8c;
+  margin-bottom: 14px;
+}
+
+.cardHeader h3 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.cardHeader button {
+  border: none;
+  background: transparent;
+  color: #9a5a23;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.upcomingBody {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.upcomingBody img {
+  width: 118px;
+  height: 118px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 5px solid #2196f3;
+}
+
+.upcomingInfo h4 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.packageName {
+  color: #b1713f;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.bookingMeta {
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #333333;
+}
+
+.confirmedPill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: #168a37;
+  background: #c7f7c7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detailButton {
+  width: 100%;
+  height: 32px;
+  margin-top: 14px;
+  border: 1px solid #a86f4d;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #9a5a23;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.detailButton:hover {
+  background: #f8f0eb;
+}
+
+/* STATS */
+
+.statsGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  min-height: 120px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.statIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.statGreen {
+  background: #86efac;
+}
+
+.statOrange {
+  background: #fed7aa;
+}
+
+.statPurple {
+  background: #c4b5fd;
+}
+
+.statBlue {
+  background: #bfdbfe;
+}
+
+.statIcon svg {
+  color: #7b431d;
+  stroke-width: 2.4;
+}
+
+.statCard strong {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.statCard h3 {
+  font-size: 14px;
+  line-height: 1.1;
+  margin: 6px 0 10px;
+}
+
+.statCard p {
+  font-size: 12px;
+  line-height: 1.2;
+  color: #666666;
+}
+
+/* PACKAGES */
+
+.recommendationBox {
+  min-height: 300px;
+  padding: 18px;
+}
+
+.recommendationCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.packageCard {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.packageCard img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+
+.packageCardBody {
+  padding: 10px;
+}
+
+.packageCard h4 {
+  min-height: 32px;
+  font-size: 13px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.packageCard p {
+  font-size: 11px;
+  color: #444444;
+  margin-bottom: 8px;
+}
+
+.packageCard strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.outlineSmallButton {
+  width: 100%;
+  height: 30px;
+  border: 1px solid #a86f4d;
+  color: #a86f4d;
+  background: #ffffff;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.outlineSmallButton:hover {
+  background: #f8f0eb;
+}
+
+.sliderDots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.sliderDots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid #111111;
+}
+
+.sliderDots .activeDot {
+  background: #b97816;
+}
+
+/* RECENT */
+
+.recentBox {
+  min-height: 300px;
+  padding: 18px;
+}
+
+.recentList {
+  display: grid;
+}
+
+.recentItem {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.recentItem img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.recentItem h4 {
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.recentItem p {
+  font-size: 12px;
+  color: #b1713f;
+}
+
+.recentItem span {
+  font-size: 11px;
+  color: #6b6b6b;
+}
+
+.viewBookingsButton {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  margin-top: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* BOTTOM */
+
+.bottomRow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 26px;
+}
+
+.helpCard {
+  height: 96px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.helpIcon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f7dede;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.helpIcon svg {
+  color: #111111;
+  stroke-width: 2.4;
+}
+
+.helpCard h3 {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.helpCard p {
+  font-size: 14px;
+  line-height: 1.25;
+  color: #333333;
+}
+
+.contactUsButton {
+  margin-left: auto;
+  min-width: 118px;
+  height: 38px;
+  background: #ffffff;
+  border: 1px solid #a86f4d;
+  color: #a86f4d;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 700;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s ease;
+}
+
+.contactUsButton:hover {
+  background: #f8f0eb;
+}
+
+.contactStrip {
+  height: 96px;
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  overflow: hidden;
+}
+
+.contactInfo {
+  display: grid;
+  gap: 8px;
+  padding: 13px 20px;
+}
+
+.contactInfo p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.contactInfo svg {
+  color: #111111;
+  stroke-width: 2.3;
+}
+
+.contactStrip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BOOK SESSION PAGE */
+
+.bookingPage {
+  display: grid;
+  grid-template-columns: minmax(680px, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.bookingMainCard,
+.bookingSummary,
+.bookingHelp {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bookingMainCard {
+  padding: 32px 36px 24px;
+}
+
+.bookingProgress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.progressCircle {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #f3e8e8;
+  color: #111111;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.progressCircle.activeStep {
+  background: #b67a18;
+  color: #111111;
+}
+
+.progressCircle.finishedStep {
+  background: #9be7b7;
+  color: #0f7f32;
+}
+
+.progressLine {
+  width: 150px;
+  height: 1px;
+  background: #d8d8d8;
+}
+
+.doneLine {
+  background: #b67a18;
+}
+
+.bookingDivider {
+  height: 1px;
+  background: #d8d8d8;
+  margin-bottom: 22px;
+}
+
+.bookingStep h2 {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.bookingStep > p {
+  font-size: 15px;
+  color: #555555;
+  margin-bottom: 24px;
+}
+
+.bookingPackageGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.bookingPackageCard {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.bookingPackageCard.selectedPackage {
+  border: 2px solid #b67a18;
+}
+
+.packageImageWrap {
+  height: 145px;
+  position: relative;
+}
+
+.packageImageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selectedCheck {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #b67a18;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.bookingPackageInfo {
+  padding: 12px 8px 16px;
+}
+
+.bookingPackageInfo h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.bookingPackageInfo p {
+  font-size: 11px;
+  color: #555555;
+  margin-bottom: 12px;
+}
+
+.bookingPackageInfo strong {
+  font-size: 16px;
+}
+
+/* PHASE 2: DOWNPAYMENT + CUSTOMER NOTES */
+
+.downpaymentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.downpaymentBox,
+.customerNotesBox {
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.downpaymentBox h3,
+.customerNotesBox h3 {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.paymentAmountCard {
+  background: #f6eeee;
+  border-left: 5px solid #a86f4d;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.paymentAmountCard span {
+  display: block;
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 8px;
+}
+
+.paymentAmountCard strong {
+  display: block;
+  font-size: 30px;
+  color: #a64f2e;
+  margin-bottom: 6px;
+}
+
+.paymentAmountCard p {
+  font-size: 13px;
+  color: #333333;
+}
+
+.downpaymentBox label,
+.customerNotesBox label {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.paymentMethods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.paymentMethods button {
+  height: 42px;
+  border: 1px solid #c6c6c6;
+  border-radius: 6px;
+  background: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.paymentMethods button:hover {
+  border-color: #b67a18;
+  background: #f8f0eb;
+}
+
+.paymentMethods button.selectedPayment {
+  background: #b67a18;
+  color: #ffffff;
+  border-color: #b67a18;
+}
+
+.paymentUpload {
+  width: 100%;
+  border: 1px solid #c6c6c6;
+  border-radius: 6px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.uploadedFileName {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #7b431d;
+  font-weight: 700;
+}
+
+.customerNotesBox textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: none;
+  border: 1px solid #c6c6c6;
+  border-radius: 6px;
+  padding: 14px;
+  outline: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.customerNotesBox textarea:focus,
+.paymentUpload:focus {
+  border-color: #a86f4d;
+}
+
+/* REAL CALENDAR */
+
+.dateTimeGrid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+}
+
+.calendarBox {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendarHeader button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.calendarHeader button:disabled,
+.calendarHeader button.disabledMonthButton {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+  text-align: center;
+}
+
+.calendarDays strong {
+  font-size: 13px;
+}
+
+.calendarDays button,
+.calendarDays span {
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.emptyDate {
+  pointer-events: none;
+}
+
+.calendarDays button:not(.blockedDate):hover {
+  background: #f3e8e8;
+}
+
+.calendarDays button.blockedDate {
+  color: #b9b9b9;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+.calendarDays button.blockedDate:hover {
+  background: transparent;
+  color: #b9b9b9;
+}
+
+.calendarDays button.todayDate {
+  border: 1px solid #b67a18;
+  font-weight: 900;
+}
+
+.calendarDays button.selectedDate {
+  background: #b67a18;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.timeBox h3 {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.timeSlots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.timeSlots button {
+  height: 36px;
+  border: 1px solid #c6c6c6;
+  border-radius: 5px;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.timeSlots button:hover {
+  border-color: #b67a18;
+}
+
+.timeSlots .selectedTime {
+  background: #b67a18;
+  color: #ffffff;
+  border-color: #b67a18;
+}
+
+/* CONFIRMATION */
+
+.detailReview {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.confirmBox {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.confirmBox svg {
+  color: #168a37;
+}
+
+.confirmBox h3 {
+  font-size: 26px;
+}
+
+.confirmBox p {
+  max-width: 420px;
+  line-height: 1.4;
+}
+
+.bookingActions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.nextButton,
+.backButton {
+  width: 170px;
+  height: 42px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.nextButton {
+  background: #a64f2e;
+  color: #ffffff;
+}
+
+.backButton {
+  background: #eeeeee;
+  color: #111111;
+}
+
+/* RIGHT BOOKING SIDE */
+
+.bookingSide {
+  display: grid;
+  gap: 14px;
+}
+
+.bookingSummary {
+  padding: 18px;
+}
+
+.bookingSummary h3 {
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.summaryPackage {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  border-bottom: 1px solid #d8d8d8;
+  padding-bottom: 16px;
+}
+
+.summaryPackage img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.summaryPackage h4 {
+  font-size: 16px;
+  margin: 18px 0 12px;
+}
+
+.summaryPackage p {
+  font-size: 13px;
+  margin-bottom: 65px;
+}
+
+.summaryInfo {
+  padding: 22px 0 12px;
+  border-bottom: 1px solid #d8d8d8;
+  display: grid;
+  gap: 18px;
+}
+
+.summaryInfo p {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.summaryInfo strong {
+  font-size: 13px;
+}
+
+.priceBreakdown {
+  padding: 14px 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.priceBreakdown h4 {
+  margin-bottom: 12px;
+}
+
+.priceBreakdown p,
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0;
+}
+
+.totalRow {
+  margin-top: 20px;
+  font-weight: 900;
+}
+
+.totalRow strong {
+  color: #a64f2e;
+  font-size: 20px;
+}
+
+.secureBox {
+  margin-top: 18px;
+  background: #94e6b5;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.secureBox svg {
+  color: #187a35;
+}
+
+.secureBox p {
+  font-size: 11px;
+}
+
+.bookingHelp {
+  padding: 20px;
+}
+
+.bookingHelp h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.bookingHelp p {
+  font-size: 13px;
+  margin: 0 0 18px 32px;
+}
+
+.bookingHelp button {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #a64f2e;
+  background: #ffffff;
+  color: #a64f2e;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .userDashPage {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .sidebarNav {
+    padding: 0 22px;
+  }
+
+  .dashboardGrid,
+  .bottomRow,
+  .bookingPage {
+    grid-template-columns: 1fr;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recommendationCards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bookingPackageGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summaryPackage {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .summaryPackage img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .userDashPage,
+  .userDashPage.sidebarClosed {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    width: 280px;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+  }
+
+  .dashboardMain {
+    padding: 24px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbarRight {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .createCard,
+  .upcomingCard {
+    height: auto;
+  }
+
+  .createCard,
+  .upcomingBody,
+  .contactStrip,
+  .dateTimeGrid,
+  .downpaymentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statsGrid,
+  .recommendationCards,
+  .bookingPackageGrid,
+  .timeSlots,
+  .paymentMethods {
+    grid-template-columns: 1fr;
+  }
+
+  .contactStrip {
+    height: auto;
+  }
+
+  .contactStrip img {
+    height: 180px;
+  }
+
+  .helpCard {
+    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contactUsButton {
+    margin-left: 0;
+  }
+
+  .progressLine {
+    width: 45px;
+  }
+}
+/* GCASH ONLY + QR MODAL */
+
+.gcashOnlyBox {
+  width: 100%;
+  border: 1px solid #c6c6c6;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 16px;
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.gcashOnlyBox strong {
+  display: block;
+  font-size: 18px;
+  color: #111111;
+  margin-bottom: 5px;
+}
+
+.gcashOnlyBox p {
+  font-size: 13px;
+  color: #555555;
+}
+
+.showQrButton {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 6px;
+  background: #b67a18;
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.showQrButton:hover {
+  background: #9f6713;
+}
+
+.qrModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrModal {
+  width: 360px;
+  max-width: calc(100% - 40px);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.closeQrButton {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #111111;
+}
+
+.qrModal h3 {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.qrModal p {
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 18px;
+}
+
+.qrModal img {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+  margin-bottom: 18px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.qrModal strong {
+  display: block;
+  font-size: 18px;
+  color: #a64f2e;
+}
+
+@media (max-width: 600px) {
+  .gcashOnlyBox {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .showQrButton {
+    width: 100%;
+  }
+}
+/* =========================================================
+   STANDARD WEBSITE / CLEAN DASHBOARD DESIGN OVERRIDE
+   Paste this at the VERY BOTTOM of userDash.css
+   ========================================================= */
+
+   :root {
+    --bg-main: #f5f6f8;
+    --bg-card: #ffffff;
+    --text-main: #1f2933;
+    --text-muted: #6b7280;
+    --border-soft: #e5e7eb;
+    --brand: #9a6245;
+    --brand-dark: #7c4b33;
+    --brand-light: #f5eee9;
+    --success: #16a34a;
+    --warning: #b7791f;
+    --danger: #dc2626;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-soft: 0 10px 30px rgba(17, 24, 39, 0.08);
+    --shadow-card: 0 4px 16px rgba(17, 24, 39, 0.07);
+  }
+  
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+  
+  .userDashPage {
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    grid-template-columns: 280px 1fr;
+  }
+  
+  /* SIDEBAR */
+  
+  .sidebar {
+    background: #ffffff;
+    border-right: 1px solid var(--border-soft);
+    box-shadow: 6px 0 22px rgba(17, 24, 39, 0.04);
+  }
+  
+  .sidebarLogo {
+    padding: 30px 24px 28px;
+  }
+  
+  .logoText {
+    font-size: 46px;
+    letter-spacing: 5px;
+    color: #2f241f;
+  }
+  
+  .logoSubtitle,
+  .sidebarLogo p {
+    color: var(--text-muted);
+  }
+  
+  .sidebarNav {
+    gap: 8px;
+    padding: 0 18px;
+  }
+  
+  .sidebarNav button {
+    height: 48px;
+    border-radius: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4b5563;
+    padding: 0 16px;
+  }
+  
+  .sidebarNav button:hover,
+  .sidebarNav button.activeSideLink {
+    background: var(--brand-light);
+    color: var(--brand);
+  }
+  
+  .sidebarNav svg {
+    color: var(--brand);
+    stroke-width: 2.2;
+  }
+  
+  .sidebarPromo {
+    margin: 32px 18px 28px;
+    min-height: auto;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    background: linear-gradient(135deg, #fff7ed, #f5eee9);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .sidebarPromo h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    color: #2f241f;
+  }
+  
+  .sidebarPromo p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  
+  .sidebarPromo button {
+    border-radius: 12px;
+    background: var(--brand);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+  }
+  
+  .logoutButton {
+    height: 56px;
+    background: #f9fafb;
+    color: #374151;
+    border-top: 1px solid var(--border-soft);
+    font-size: 16px;
+    font-weight: 800;
+  }
+  
+  .logoutButton:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  
+  /* MAIN AREA */
+  
+  .dashboardMain {
+    padding: 28px 34px;
+  }
+  
+  .topbar {
+    margin-bottom: 28px;
+  }
+  
+  .pageTitle h1 {
+    font-size: 28px;
+    color: #111827;
+  }
+  
+  .menuButton,
+  .notificationButton {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .menuButton:hover,
+  .notificationButton:hover {
+    background: #f9fafb;
+  }
+  
+  .searchBox {
+    width: 360px;
+    height: 48px;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .searchBox input {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-main);
+  }
+  
+  .profileBox {
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+  
+  /* CARDS */
+  
+  .createCard,
+  .upcomingCard,
+  .statCard,
+  .recommendationBox,
+  .recentBox,
+  .helpCard,
+  .contactStrip,
+  .bookingMainCard,
+  .bookingSummary,
+  .bookingHelp {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .dashboardGrid {
+    gap: 24px;
+  }
+  
+  .createCard {
+    height: 260px;
+    border-radius: var(--radius-lg);
+  }
+  
+  .createText {
+    padding: 28px;
+  }
+  
+  .createIcon,
+  .helpIcon {
+    background: var(--brand-light);
+    color: var(--brand);
+  }
+  
+  .createText h2 {
+    font-size: 24px;
+    color: #111827;
+  }
+  
+  .createText p {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  
+  .primaryButton,
+  .nextButton {
+    background: var(--brand);
+    border-radius: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+  }
+  
+  .primaryButton:hover,
+  .nextButton:hover {
+    background: var(--brand-dark);
+  }
+  
+  .backButton {
+    border-radius: 12px;
+  }
+  
+  /* CARD HEADERS */
+  
+  .cardHeader {
+    height: auto;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  
+  .cardHeader h3 {
+    font-size: 17px;
+    color: #111827;
+  }
+  
+  .cardHeader button {
+    color: var(--brand);
+  }
+  
+  /* STATS */
+  
+  .statsGrid {
+    gap: 20px;
+  }
+  
+  .statCard {
+    min-height: 125px;
+    padding: 20px;
+  }
+  
+  .statCard strong {
+    font-size: 30px;
+    color: #111827;
+  }
+  
+  .statCard h3 {
+    font-size: 14px;
+    color: #374151;
+  }
+  
+  .statCard p {
+    color: var(--text-muted);
+  }
+  
+  .statIcon {
+    width: 44px;
+    height: 44px;
+  }
+  
+  /* PACKAGES + RECENT */
+  
+  .recommendationBox,
+  .recentBox {
+    padding: 20px;
+  }
+  
+  .packageCard {
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  
+  .packageCard img {
+    height: 110px;
+  }
+  
+  .packageCard h4,
+  .recentItem h4 {
+    color: #111827;
+  }
+  
+  .outlineSmallButton,
+  .detailButton,
+  .contactUsButton,
+  .bookingHelp button {
+    border-radius: 10px;
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    font-weight: 800;
+  }
+  
+  .outlineSmallButton:hover,
+  .detailButton:hover,
+  .contactUsButton:hover,
+  .bookingHelp button:hover {
+    background: var(--brand-light);
+  }
+  
+  .recentItem {
+    border-bottom: 1px solid var(--border-soft);
+  }
+  
+  /* BOOKING PAGE */
+  
+  .bookingPage {
+    grid-template-columns: minmax(680px, 1fr) 360px;
+    gap: 24px;
+  }
+  
+  .bookingMainCard {
+    padding: 32px;
+  }
+  
+  .bookingProgress {
+    margin-bottom: 28px;
+  }
+  
+  .progressCircle {
+    width: 42px;
+    height: 42px;
+    background: #eef2f7;
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 900;
+  }
+  
+  .progressCircle.activeStep {
+    background: var(--brand);
+    color: #ffffff;
+  }
+  
+  .progressCircle.finishedStep {
+    background: #dcfce7;
+    color: var(--success);
+  }
+  
+  .progressLine {
+    height: 2px;
+    background: var(--border-soft);
+  }
+  
+  .doneLine {
+    background: var(--brand);
+  }
+  
+  .bookingDivider {
+    background: var(--border-soft);
+  }
+  
+  .bookingStep h2 {
+    font-size: 24px;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+  
+  .bookingStep > p {
+    color: var(--text-muted);
+  }
+  
+  /* PACKAGE SELECTION */
+  
+  .bookingPackageCard {
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: none;
+    transition: 0.2s ease;
+  }
+  
+  .bookingPackageCard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .bookingPackageCard.selectedPackage {
+    border: 2px solid var(--brand);
+    box-shadow: 0 0 0 4px rgba(154, 98, 69, 0.12);
+  }
+  
+  .bookingPackageInfo h3 {
+    color: #111827;
+  }
+  
+  .bookingPackageInfo p {
+    color: var(--text-muted);
+  }
+  
+  /* PAYMENT STEP */
+  
+  .downpaymentGrid {
+    gap: 22px;
+  }
+  
+  .downpaymentBox,
+  .customerNotesBox {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+  
+  .paymentAmountCard {
+    background: var(--brand-light);
+    border-left: 5px solid var(--brand);
+    border-radius: 14px;
+  }
+  
+  .paymentAmountCard strong {
+    color: var(--brand);
+  }
+  
+  .gcashOnlyBox {
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    background: #f9fafb;
+  }
+  
+  .showQrButton {
+    border-radius: 10px;
+    background: var(--brand);
+  }
+  
+  .showQrButton:hover {
+    background: var(--brand-dark);
+  }
+  
+  .paymentUpload,
+  .customerNotesBox textarea {
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+  }
+  
+  .customerNotesBox textarea:focus,
+  .paymentUpload:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(154, 98, 69, 0.12);
+  }
+  
+  /* CALENDAR */
+  
+  .calendarBox {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+  }
+  
+  .calendarHeader h3 {
+    font-size: 16px;
+    color: #111827;
+  }
+  
+  .calendarHeader button {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  
+  .calendarHeader button:hover:not(:disabled) {
+    background: var(--brand-light);
+  }
+  
+  .calendarDays {
+    gap: 8px;
+  }
+  
+  .calendarDays button,
+  .calendarDays span {
+    height: 36px;
+    border-radius: 10px;
+  }
+  
+  .calendarDays button:not(.blockedDate):hover {
+    background: var(--brand-light);
+  }
+  
+  .calendarDays button.selectedDate {
+    background: var(--brand);
+    color: #ffffff;
+  }
+  
+  .calendarDays button.todayDate {
+    border: 1px solid var(--brand);
+  }
+  
+  .timeSlots {
+    gap: 12px;
+  }
+  
+  .timeSlots button {
+    height: 42px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+  }
+  
+  .timeSlots button:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+  }
+  
+  .timeSlots .selectedTime {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+  
+  /* CONFIRM + SUMMARY */
+  
+  .confirmBox {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    background: #f9fafb;
+    padding: 28px;
+  }
+  
+  .detailReview {
+    width: 100%;
+    max-width: 520px;
+    margin: 22px auto 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    text-align: left;
+  }
+  
+  .bookingSummary {
+    padding: 20px;
+  }
+  
+  .summaryPackage {
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+  }
+  
+  .summaryPackage img {
+    width: 110px;
+    height: 110px;
+    border-radius: 14px;
+  }
+  
+  .summaryPackage h4 {
+    margin: 6px 0 8px;
+    color: #111827;
+  }
+  
+  .summaryPackage p {
+    margin-bottom: 18px;
+    color: var(--text-muted);
+  }
+  
+  .summaryInfo {
+    border-bottom: 1px solid var(--border-soft);
+  }
+  
+  .summaryInfo p {
+    grid-template-columns: 26px 1fr;
+    gap: 8px;
+  }
+  
+  .summaryInfo strong {
+    grid-column: 2;
+    color: #111827;
+  }
+  
+  .priceBreakdown {
+    border-bottom: 1px solid var(--border-soft);
+  }
+  
+  .totalRow strong {
+    color: var(--brand);
+  }
+  
+  .secureBox {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  /* QR MODAL */
+  
+  .qrModal {
+    border-radius: 20px;
+  }
+  
+  .closeQrButton {
+    color: #111827;
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 1200px) {
+    .bookingPage {
+      grid-template-columns: 1fr;
+    }
+  
+    .dashboardGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .dashboardMain {
+      padding: 22px;
+    }
+  
+    .topbar {
+      gap: 18px;
+    }
+  
+    .topbarRight {
+      gap: 12px;
+    }
+  
+    .searchBox {
+      width: 100%;
+    }
+  
+    .bookingMainCard {
+      padding: 24px;
+    }
+  
+    .bookingPackageGrid,
+    .downpaymentGrid,
+    .dateTimeGrid,
+    .timeSlots {
+      grid-template-columns: 1fr;
+    }
+  
+    .progressLine {
+      width: 38px;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .dashboardMain {
+      padding: 18px;
+    }
+  
+    .pageTitle h1 {
+      font-size: 23px;
+    }
+  
+    .bookingMainCard {
+      padding: 20px;
+    }
+  
+    .summaryPackage {
+      grid-template-columns: 1fr;
+    }
+  
+    .summaryPackage img {
+      width: 100%;
+      height: 180px;
+    }
+  }
+  /* SIDEBAR OVERLAY MODE */
+/* Paste at the very bottom of userDash.css */
+
+.userDashPage {
+  grid-template-columns: 1fr !important;
+  position: relative;
+}
+
+.dashboardMain {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Sidebar opens on top of the content */
+.sidebar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 280px !important;
+  height: 100vh;
+  min-height: 100vh;
+  z-index: 2000;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: 12px 0 35px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* When menu is closed */
+.userDashPage.sidebarClosed .sidebar {
+  width: 280px !important;
+  min-width: 280px !important;
+  transform: translateX(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Do not shrink the main content when sidebar closes */
+.userDashPage.sidebarClosed {
+  grid-template-columns: 1fr !important;
+}
+
+/* Make menu button always clickable */
+.menuButton {
+  position: relative;
+  z-index: 2100;
+}
+/* MENU BUTTON FOLLOWS SIDEBAR */
+
+.menuButton {
+  position: fixed !important;
+  top: 24px;
+  left: 300px;
+  z-index: 2500;
+  transition: left 0.25s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* When sidebar is closed, menu button goes back to the left */
+.userDashPage.sidebarClosed .menuButton {
+  left: 24px;
+}
+
+/* Give the page title space because menu button is now fixed */
+.pageTitle {
+  padding-left: 64px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 900px) {
+  .menuButton {
+    top: 22px;
+    left: 300px;
+  }
+
+  .userDashPage.sidebarClosed .menuButton {
+    left: 22px;
+  }
+
+  .pageTitle {
+    padding-left: 60px;
+  }
+}
+/* STANDARD SIDEBAR DRAWER + MY BOOKINGS DESIGN */
+
+.userDashPage {
+  grid-template-columns: 1fr !important;
+  position: relative;
+  background: #f5f6f8;
+}
+
+.dashboardMain {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidebar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 292px !important;
+  height: 100vh;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  box-shadow: 18px 0 45px rgba(17, 24, 39, 0.18);
+  z-index: 2400;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.userDashPage.sidebarClosed .sidebar {
+  transform: translateX(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.userDashPage.sidebarOpen .sidebar {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebarBackdrop {
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: rgba(17, 24, 39, 0.42);
+  z-index: 2300;
+  cursor: pointer;
+}
+
+.sidebarTopBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 26px 18px 24px;
+}
+
+.sidebarTopBar .sidebarLogo {
+  padding: 0;
+  text-align: left;
+}
+
+.sidebarCloseButton {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sidebarCloseButton:hover {
+  background: #f9fafb;
+}
+
+.menuButton {
+  position: fixed !important;
+  top: 28px;
+  left: 24px;
+  z-index: 2600;
+  transition: left 0.25s ease;
+}
+
+.userDashPage.sidebarOpen .menuButton {
+  left: 308px;
+}
+
+.pageTitle {
+  padding-left: 66px;
+}
+
+.myBookingsPage {
+  display: grid;
+  gap: 22px;
+}
+
+.myBookingsHeader {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6245;
+  margin-bottom: 8px;
+}
+
+.myBookingsHeader h2 {
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.myBookingsHeader p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.refreshBookingsButton {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background: #9a6245;
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bookingsStateBox {
+  min-height: 260px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.07);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 34px;
+  color: #6b7280;
+}
+
+.bookingsStateBox svg {
+  color: #9a6245;
+  margin-bottom: 12px;
+}
+
+.bookingsStateBox h3 {
+  color: #111827;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.errorStateBox svg {
+  color: #dc2626;
+}
+
+.bookingsList {
+  display: grid;
+  gap: 18px;
+}
+
+.bookingRecordCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.07);
+  padding: 22px;
+}
+
+.bookingRecordTop {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bookingRecordIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f5eee9;
+  color: #9a6245;
+  display: grid;
+  place-items: center;
+}
+
+.bookingRecordTop h3 {
+  font-size: 20px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.bookingRecordTop p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.bookingRecordStatuses {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.bookingStatusPill {
+  min-width: 86px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-pending,
+.payment-pending {
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.booking-confirmed,
+.payment-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.booking-completed {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.booking-cancelled,
+.payment-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.bookingRecordGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.bookingRecordItem {
+  background: #f9fafb;
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 5px;
+}
+
+.bookingRecordItem span,
+.bookingRecordBottom span {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.bookingRecordItem strong {
+  font-size: 14px;
+  color: #111827;
+}
+
+.bookingRecordBottom {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.bookingRecordBottom p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.45;
+}
+
+.proofPaymentLink,
+.proofPaymentMissing {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.proofPaymentLink {
+  background: #9a6245;
+  color: #ffffff;
+}
+
+.proofPaymentMissing {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.modernAlertOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modernAlertBox {
+  width: 390px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+  padding: 30px;
+  text-align: center;
+}
+
+.modernAlertIcon {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.successIcon {
+  background: #d9f8e6;
+  color: #168a37;
+}
+
+.warningIcon {
+  background: #ffe7df;
+  color: #a64f2e;
+}
+
+.modernAlertBox h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #111111;
+}
+
+.modernAlertBox p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #555555;
+  margin-bottom: 24px;
+}
+
+.modernAlertBox button {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #9a6245;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .bookingRecordGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bookingRecordTop {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .bookingRecordStatuses {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .userDashPage.sidebarOpen .menuButton {
+    left: 24px;
+  }
+
+  .sidebar {
+    width: 86vw !important;
+    max-width: 320px;
+  }
+
+  .sidebarTopBar {
+    padding-top: 76px;
+  }
+
+  .myBookingsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .refreshBookingsButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bookingRecordGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookingRecordBottom {
+    flex-direction: column;
+  }
+
+  .proofPaymentLink,
+  .proofPaymentMissing {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* =========================================================
+   STANDARD DESIGN FOR:
+   Total Transactions 4
+   Pending Bookings 4
+   Pending Payments 4
+   ========================================================= */
+
+   .transactionsSummary {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    margin: 24px 0 28px !important;
+    width: 100% !important;
+  }
+  
+  .transactionsSummary > div {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 18px !important;
+    padding: 24px 24px !important;
+    min-height: 130px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  
+  /* small colored accent circle */
+  .transactionsSummary > div::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #f5eee9;
+  }
+  
+  /* top accent line */
+  .transactionsSummary > div::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: #a86f4d;
+  }
+  
+  .transactionsSummary > div:nth-child(1)::before {
+    background: #eef2ff;
+  }
+  
+  .transactionsSummary > div:nth-child(2)::before {
+    background: #fff7ed;
+  }
+  
+  .transactionsSummary > div:nth-child(3)::before {
+    background: #ecfdf5;
+  }
+  
+  .transactionsSummary > div:nth-child(1)::after {
+    background: #6366f1;
+  }
+  
+  .transactionsSummary > div:nth-child(2)::after {
+    background: #a86f4d;
+  }
+  
+  .transactionsSummary > div:nth-child(3)::after {
+    background: #16a34a;
+  }
+  
+  .transactionsSummary span {
+    display: block !important;
+    margin-bottom: 12px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #6b7280 !important;
+  }
+  
+  .transactionsSummary strong {
+    display: block !important;
+    font-size: 40px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+    color: #111827 !important;
+  }
+  
+  .transactionsSummary > div:nth-child(1) strong {
+    color: #3730a3 !important;
+  }
+  
+  .transactionsSummary > div:nth-child(2) strong {
+    color: #a86f4d !important;
+  }
+  
+  .transactionsSummary > div:nth-child(3) strong {
+    color: #166534 !important;
+  }
+  
+  .transactionsSummary > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11) !important;
+    transition: 0.2s ease;
+  }
+  
+  @media (max-width: 1000px) {
+    .transactionsSummary {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  /* =========================================================
+   CHATGPT-LIKE SIDEBAR
+   Open = full sidebar
+   Closed = small icon sidebar
+   ========================================================= */
+
+.userDashPage {
+  display: grid !important;
+  grid-template-columns: 292px 1fr !important;
+  min-height: 100vh;
+  background: #f5f6f8;
+  transition: grid-template-columns 0.28s ease;
+}
+
+.userDashPage.sidebarCollapsed {
+  grid-template-columns: 84px 1fr !important;
+}
+
+.sidebar {
+  position: sticky !important;
+  top: 0;
+  left: 0;
+  width: auto !important;
+  height: 100vh;
+  min-height: 100vh;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 1000;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  box-shadow: 8px 0 24px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: width 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sidebarTopSection {
+  min-width: 0;
+}
+
+.sidebarHeader {
+  height: 150px;
+  padding: 24px 20px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: padding 0.28s ease;
+}
+
+.sidebarToggleButton {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebarToggleButton:hover {
+  background: #f5eee9;
+  color: #a86f4d;
+  transform: translateY(-1px);
+}
+
+.sidebarHeader .sidebarLogo {
+  padding: 0 !important;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.22s ease, transform 0.22s ease, width 0.28s ease;
+}
+
+.sidebarHeader .logoText {
+  white-space: nowrap;
+}
+
+.sidebarHeader .sidebarLogo p {
+  white-space: nowrap;
+}
+
+.sidebarNav {
+  padding: 0 14px !important;
+  display: grid;
+  gap: 8px !important;
+}
+
+.sidebarNav button {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: #4b5563;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 16px !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  overflow: hidden;
+  transition: background 0.2s ease, color 0.2s ease, padding 0.28s ease;
+}
+
+.sidebarNav button svg {
+  min-width: 24px;
+  color: #a86f4d;
+}
+
+.sidebarNav button span {
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sidebarNav button:hover,
+.sidebarNav button.activeSideLink {
+  background: #f5eee9;
+  color: #a86f4d;
+}
+
+.sidebarBottomSection {
+  min-width: 0;
+}
+
+.sidebarPromo {
+  transition: opacity 0.2s ease, transform 0.2s ease, max-height 0.28s ease,
+    margin 0.28s ease, padding 0.28s ease;
+}
+
+.logoutButton {
+  height: 58px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.logoutButton span {
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* CLOSED SIDEBAR */
+.userDashPage.sidebarCollapsed .sidebarHeader {
+  padding: 24px 16px 18px;
+  justify-content: center;
+}
+
+.userDashPage.sidebarCollapsed .sidebarHeader .sidebarLogo {
+  opacity: 0;
+  width: 0;
+  transform: translateX(-12px);
+  pointer-events: none;
+}
+
+.userDashPage.sidebarCollapsed .sidebarNav {
+  padding: 0 12px !important;
+}
+
+.userDashPage.sidebarCollapsed .sidebarNav button {
+  justify-content: center;
+  padding: 0 !important;
+  gap: 0;
+}
+
+.userDashPage.sidebarCollapsed .sidebarNav button span {
+  opacity: 0;
+  width: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+.userDashPage.sidebarCollapsed .sidebarPromo {
+  opacity: 0;
+  transform: translateX(-12px);
+  max-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.userDashPage.sidebarCollapsed .logoutButton {
+  justify-content: center;
+}
+
+.userDashPage.sidebarCollapsed .logoutButton span {
+  opacity: 0;
+  width: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+/* MAIN CONTENT FOLLOWS SIDEBAR LIKE STANDARD DASHBOARDS */
+.dashboardMain {
+  width: 100%;
+  min-width: 0;
+  transition: padding 0.28s ease;
+}
+
+.pageTitle {
+  padding-left: 0 !important;
+}
+
+/* REMOVE OLD FLOATING MENU BUTTON IF OLD CSS EXISTS */
+.menuButton,
+.closedMenuButton,
+.sidebarMenuButton {
+  display: none !important;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .userDashPage {
+    grid-template-columns: 84px 1fr !important;
+  }
+
+  .userDashPage.sidebarOpen {
+    grid-template-columns: 292px 1fr !important;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbarRight {
+    width: 100%;
+  }
+
+  .searchBox {
+    width: 100% !important;
+  }
+}
+/* =========================================================
+   MENU BUTTON ON RIGHT SIDE OF SIDEBAR
+   Open sidebar: menu button at top-right inside sidebar
+   Closed sidebar: menu button stays centered in small sidebar
+   ========================================================= */
+
+   .sidebarHeader {
+    position: relative !important;
+    height: 150px;
+    padding: 24px 76px 18px 20px !important;
+    display: block !important;
+  }
+  
+  /* Logo stays on the left, menu button stays on the right */
+  .sidebarHeader .sidebarLogo {
+    padding: 0 !important;
+    text-align: left !important;
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  /* Main toggle button */
+  .sidebarToggleButton {
+    position: absolute !important;
+    top: 24px;
+    right: 18px;
+    left: auto !important;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #111827;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+  
+  .sidebarToggleButton:hover {
+    background: #f5eee9;
+    color: #a86f4d;
+    transform: translateY(-1px);
+  }
+  
+  /* When sidebar is collapsed, center the menu button in the small sidebar */
+  .userDashPage.sidebarCollapsed .sidebarHeader {
+    padding: 24px 16px 18px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+  
+  .userDashPage.sidebarCollapsed .sidebarToggleButton {
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+  }
+  
+  /* Hide logo smoothly when collapsed */
+  .userDashPage.sidebarCollapsed .sidebarHeader .sidebarLogo {
+    opacity: 0;
+    width: 0;
+    transform: translateX(-12px);
+    pointer-events: none;
+  }
+  
+  /* Remove old floating/topbar menu buttons if they still exist */
+  .menuButton,
+  .closedMenuButton,
+  .sidebarMenuButton {
+    display: none !important;
+  }
+  /* =========================================================
+   PACKAGES PAGE DESIGN
+   ========================================================= */
+
+.packagesPage {
+  width: 100%;
+}
+
+.packagesPanel {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 28px 32px 24px;
+  min-height: calc(100vh - 145px);
+}
+
+.packagesTitle {
+  margin-bottom: 22px;
+}
+
+.packagesTitleLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9a2e21;
+  font-weight: 900;
+}
+
+.packagesTitleLeft h2 {
+  font-size: 18px;
+  color: #111111;
+  font-weight: 900;
+}
+
+.packagesTitleLine {
+  height: 2px;
+  width: 230px;
+  background: #a86f4d;
+  margin-top: 14px;
+}
+
+.packagesNotice {
+  width: 100%;
+  min-height: 82px;
+  background: #b8d4fa;
+  border-radius: 4px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.packagesNoticeIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1e40ff;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.packagesNotice p {
+  color: #17365d;
+  font-size: 14px;
+  line-height: 1.35;
+  max-width: 760px;
+}
+
+.packagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 24px 34px;
+}
+
+.studioPackageCard {
+  background: #ffffff;
+  border: 1px solid #d7d7d7;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.studioPackageCard img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.studioPackageBody {
+  padding: 10px 24px 12px;
+}
+
+.studioPackageBody h3 {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 2px;
+  color: #111111;
+}
+
+.studioPackageInfo {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.studioPackageInfo p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #111111;
+}
+
+.studioPackageInfo svg {
+  color: #000000;
+  stroke-width: 2.5;
+  flex-shrink: 0;
+}
+
+.studioPackageFooter {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.studioPackageFooter strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.studioPackageFooter button {
+  height: 32px;
+  border: 1px solid #c8833d;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #a86f4d;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.studioPackageFooter button:hover {
+  background: #f7eee8;
+}
+
+@media (max-width: 1200px) {
+  .packagesGrid {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .packagesPanel {
+    padding: 22px 18px;
+  }
+
+  .packagesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .studioPackageFooter {
+    grid-template-columns: 1fr;
+  }
+
+  .studioPackageFooter button {
+    width: 100%;
+  }
+}
+/* BOOK SESSION PACKAGE GRID WITH 5 PACKAGES */
+
+.bookingPackageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.bookingPackageCard {
+  height: 100%;
+}
+
+.packageImageWrap img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .bookingPackageGrid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .bookingPackageGrid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================
+   PROFILE PAGE DESIGN
+   ========================================================= */
+
+   .profilePage {
+    width: 100%;
+    display: grid;
+    gap: 18px;
+    padding-bottom: 30px;
+  }
+  
+  .profileTopCard {
+    background: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    min-height: 180px;
+    padding: 20px 34px;
+    display: grid;
+    grid-template-columns: 420px 1px 1fr;
+    align-items: center;
+    gap: 36px;
+  }
+  
+  .profileIdentity {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  
+  .profilePhotoWrap {
+    position: relative;
+    width: 138px;
+    height: 138px;
+  }
+  
+  .profilePhoto {
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5e7eb;
+  }
+  
+  .profileCameraButton {
+    position: absolute;
+    right: 3px;
+    bottom: 7px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  
+  .profileNameBlock h2 {
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: #000000;
+  }
+  
+  .profileNameBlock p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #111111;
+    margin-bottom: 12px;
+  }
+  
+  .profileDivider {
+    width: 1px;
+    height: 150px;
+    background: #777777;
+  }
+  
+  .accountOverview h3 {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  
+  .overviewCards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+  }
+  
+  .overviewCards article {
+    min-height: 108px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    padding: 13px 15px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: start;
+    column-gap: 12px;
+  }
+  
+  .overviewIcon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #f5dede;
+    color: #8a1d15;
+    display: grid;
+    place-items: center;
+  }
+  
+  .overviewCards strong {
+    font-size: 22px;
+    font-weight: 900;
+    color: #000000;
+  }
+  
+  .overviewCards span {
+    grid-column: 2;
+    font-size: 12px;
+    font-weight: 900;
+    color: #111111;
+  }
+  
+  .overviewCards button {
+    grid-column: 2;
+    border: none;
+    background: transparent;
+    color: #a86f4d;
+    font-size: 12px;
+    font-weight: 900;
+    text-align: left;
+    cursor: pointer;
+  }
+  
+  .profileGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  
+  .profileLeftColumn,
+  .profileRightColumn {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  
+  .profilePanel {
+    background: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    padding: 24px 34px;
+  }
+  
+  .profilePanelTitle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #8a1d15;
+    margin-bottom: 22px;
+  }
+  
+  .profilePanelTitle h3 {
+    font-size: 17px;
+    font-weight: 900;
+    color: #000000;
+  }
+  
+  .profilePanelTitle p {
+    font-size: 13px;
+    color: #111111;
+    margin-top: 2px;
+  }
+  
+  .profileForm,
+  .passwordForm {
+    display: grid;
+    gap: 10px;
+  }
+  
+  .profileForm label,
+  .passwordForm label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: #111111;
+  }
+  
+  .profileForm input,
+  .profileForm select,
+  .passwordForm input {
+    width: 100%;
+    height: 43px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    padding: 0 20px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+  }
+  
+  .profileForm input:focus,
+  .profileForm select:focus,
+  .passwordForm input:focus {
+    border-color: #a86f4d;
+    box-shadow: 0 0 0 3px rgba(168, 111, 77, 0.12);
+  }
+  
+  .inputWithIcon {
+    position: relative;
+  }
+  
+  .inputWithIcon input {
+    padding-right: 46px;
+  }
+  
+  .inputWithIcon svg {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a1d15;
+  }
+  
+  .profileForm select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #8a1d15 50%),
+      linear-gradient(135deg, #8a1d15 50%, transparent 50%);
+    background-position: calc(100% - 22px) 18px, calc(100% - 14px) 18px;
+    background-size: 8px 8px, 8px 8px;
+    background-repeat: no-repeat;
+  }
+  
+  .saveProfileButton,
+  .updatePasswordButton {
+    height: 36px;
+    min-width: 118px;
+    border: none;
+    border-radius: 5px;
+    background: #a86f4d;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    justify-self: center;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .updatePasswordButton {
+    margin-top: 16px;
+  }
+  
+  .notificationPanel {
+    padding: 10px 20px 14px;
+  }
+  
+  .notificationPanel .profilePanelTitle {
+    margin-bottom: 6px;
+  }
+  
+  .notificationList {
+    display: grid;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+  .notificationItem {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid #d9d9d9;
+  }
+  
+  .notificationItem:last-child {
+    border-bottom: none;
+  }
+  
+  .notificationItem strong {
+    font-size: 13px;
+    font-weight: 900;
+  }
+  
+  .notificationItem p {
+    font-size: 11px;
+    color: #111111;
+  }
+  
+  .switch {
+    position: relative;
+    width: 35px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  
+  .switch input {
+    display: none;
+  }
+  
+  .switch span {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    border: 2px solid #8a1d15;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  
+  .switch span::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    background: #8a1d15;
+    transition: 0.2s ease;
+  }
+  
+  .switch input:checked + span {
+    background: #8a1d15;
+  }
+  
+  .switch input:checked + span::before {
+    transform: translateX(15px);
+    background: #ffffff;
+  }
+  
+  .passwordPanel {
+    min-height: 385px;
+    padding-top: 36px;
+  }
+  
+  .passwordForm {
+    padding: 18px 4px 0;
+    gap: 14px;
+  }
+  
+  .preferencesPanel {
+    padding: 18px 30px 14px;
+  }
+  
+  .preferencesPanel .profilePanelTitle {
+    margin-bottom: 10px;
+  }
+  
+  .preferenceList {
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+  .preferenceList button {
+    width: 100%;
+    min-height: 40px;
+    border: none;
+    border-bottom: 1px solid #d9d9d9;
+    background: #ffffff;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  
+  .preferenceList button:last-child {
+    border-bottom: none;
+  }
+  
+  .preferenceList button > svg {
+    color: #8a1d15;
+  }
+  
+  .preferenceList strong {
+    font-size: 13px;
+    font-weight: 900;
+    color: #000000;
+  }
+  
+  .preferenceList span {
+    display: block;
+    font-size: 11px;
+    color: #111111;
+  }
+  
+  .smallSwitch {
+    width: 34px;
+    height: 19px;
+  }
+  
+  @media (max-width: 1200px) {
+    .profileTopCard {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  
+    .profileDivider {
+      display: none;
+    }
+  
+    .overviewCards {
+      gap: 16px;
+    }
+  
+    .profileGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 750px) {
+    .profileTopCard {
+      padding: 22px;
+    }
+  
+    .profileIdentity {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .profileNameBlock p {
+      justify-content: center;
+    }
+  
+    .overviewCards {
+      grid-template-columns: 1fr;
+    }
+  
+    .profilePanel {
+      padding: 22px;
+    }
+  }
+  /* PASSWORD EYE SHOW / HIDE BUTTON */
+
+.inputWithIcon {
+  position: relative;
+}
+
+.inputWithIcon input {
+  padding-right: 50px !important;
+}
+
+.passwordEyeButton {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #8a1d15;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.passwordEyeButton:hover {
+  color: #a86f4d;
+}
+
+/* Fix old svg absolute style inside inputWithIcon */
+.passwordEyeButton svg {
+  position: static !important;
+  transform: none !important;
+}
+/* =========================================================
+   DARK MODE / LIGHT MODE
+   Add this at the bottom of userDash.css
+   ========================================================= */
+
+   .userDashPage {
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  
+  .userDashPage.darkMode {
+    background: #0f172a !important;
+    color: #e5e7eb !important;
+  }
+  
+  /* Main area */
+  
+  .userDashPage.darkMode .dashboardMain {
+    background: #0f172a !important;
+    color: #e5e7eb !important;
+  }
+  
+  .userDashPage.darkMode .topbar {
+    background: transparent !important;
+  }
+  
+  .userDashPage.darkMode .pageTitle h1 {
+    color: #f8fafc !important;
+  }
+  
+  /* Sidebar */
+  
+  .userDashPage.darkMode .sidebar {
+    background: #111827 !important;
+    border-right-color: #1f2937 !important;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35) !important;
+  }
+  
+  .userDashPage.darkMode .logoText {
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .logoText span {
+    color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .sidebarLogo p {
+    color: #cbd5e1 !important;
+  }
+  
+  .userDashPage.darkMode .sidebarNav button {
+    color: #cbd5e1 !important;
+  }
+  
+  .userDashPage.darkMode .sidebarNav button:hover,
+  .userDashPage.darkMode .sidebarNav button.activeSideLink {
+    background: #1f2937 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .sidebarNav svg {
+    color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .sidebarToggleButton {
+    background: #1f2937 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .sidebarToggleButton:hover {
+    background: #334155 !important;
+    color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .sidebarPromo {
+    background: #1f2937 !important;
+    border-color: #334155 !important;
+    box-shadow: none !important;
+  }
+  
+  .userDashPage.darkMode .sidebarPromo h3,
+  .userDashPage.darkMode .sidebarPromo p {
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .logoutButton {
+    background: #1f2937 !important;
+    color: #f8fafc !important;
+    border-top-color: #334155 !important;
+  }
+  
+  /* Search, notification, profile */
+  
+  .userDashPage.darkMode .searchBox,
+  .userDashPage.darkMode .notificationButton,
+  .userDashPage.darkMode .profileBox {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+    box-shadow: none !important;
+  }
+  
+  .userDashPage.darkMode .searchBox input {
+    background: transparent !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .searchBox input::placeholder {
+    color: #94a3b8 !important;
+  }
+  
+  .userDashPage.darkMode .searchBox svg,
+  .userDashPage.darkMode .notificationButton svg,
+  .userDashPage.darkMode .profileBox svg {
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .profileBox span {
+    color: #f8fafc !important;
+  }
+  
+  /* Dashboard cards and panels */
+  
+  .userDashPage.darkMode .createCard,
+  .userDashPage.darkMode .upcomingCard,
+  .userDashPage.darkMode .statCard,
+  .userDashPage.darkMode .recommendationBox,
+  .userDashPage.darkMode .recentBox,
+  .userDashPage.darkMode .helpCard,
+  .userDashPage.darkMode .contactStrip,
+  .userDashPage.darkMode .bookingMainCard,
+  .userDashPage.darkMode .bookingSummary,
+  .userDashPage.darkMode .bookingHelp,
+  .userDashPage.darkMode .myBookingsHeader,
+  .userDashPage.darkMode .bookingRecordCard,
+  .userDashPage.darkMode .packagesPanel,
+  .userDashPage.darkMode .profileTopCard,
+  .userDashPage.darkMode .profilePanel,
+  .userDashPage.darkMode .bookingsStateBox,
+  .userDashPage.darkMode .transactionsSummary > div {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #e5e7eb !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  }
+  
+  /* Text inside cards */
+  
+  .userDashPage.darkMode h1,
+  .userDashPage.darkMode h2,
+  .userDashPage.darkMode h3,
+  .userDashPage.darkMode h4,
+  .userDashPage.darkMode strong {
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode p,
+  .userDashPage.darkMode span,
+  .userDashPage.darkMode label {
+    color: #cbd5e1 !important;
+  }
+  
+  /* Inputs */
+  
+  .userDashPage.darkMode input,
+  .userDashPage.darkMode textarea,
+  .userDashPage.darkMode select {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode input::placeholder,
+  .userDashPage.darkMode textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+  
+  .userDashPage.darkMode input:focus,
+  .userDashPage.darkMode textarea:focus,
+  .userDashPage.darkMode select:focus {
+    border-color: #d39a72 !important;
+    box-shadow: 0 0 0 3px rgba(211, 154, 114, 0.18) !important;
+  }
+  
+  /* Profile page */
+  
+  .userDashPage.darkMode .profileDivider {
+    background: #334155 !important;
+  }
+  
+  .userDashPage.darkMode .overviewCards article,
+  .userDashPage.darkMode .notificationList,
+  .userDashPage.darkMode .notificationItem,
+  .userDashPage.darkMode .preferenceList,
+  .userDashPage.darkMode .preferenceList button {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e5e7eb !important;
+  }
+  
+  .userDashPage.darkMode .overviewIcon,
+  .userDashPage.darkMode .profileCameraButton,
+  .userDashPage.darkMode .bookingRecordIcon,
+  .userDashPage.darkMode .statIcon {
+    background: #334155 !important;
+    color: #d39a72 !important;
+  }
+  
+  /* Booking / package cards */
+  
+  .userDashPage.darkMode .bookingPackageCard,
+  .userDashPage.darkMode .studioPackageCard,
+  .userDashPage.darkMode .packageCard,
+  .userDashPage.darkMode .bookingRecordItem,
+  .userDashPage.darkMode .detailReview,
+  .userDashPage.darkMode .confirmBox,
+  .userDashPage.darkMode .calendarBox,
+  .userDashPage.darkMode .downpaymentBox,
+  .userDashPage.darkMode .customerNotesBox,
+  .userDashPage.darkMode .gcashOnlyBox {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e5e7eb !important;
+  }
+  
+  .userDashPage.darkMode .bookingPackageCard.selectedPackage {
+    border-color: #d39a72 !important;
+    box-shadow: 0 0 0 4px rgba(211, 154, 114, 0.18) !important;
+  }
+  
+  /* Buttons */
+  
+  .userDashPage.darkMode .primaryButton,
+  .userDashPage.darkMode .nextButton,
+  .userDashPage.darkMode .saveProfileButton,
+  .userDashPage.darkMode .updatePasswordButton,
+  .userDashPage.darkMode .refreshBookingsButton,
+  .userDashPage.darkMode .showQrButton {
+    background: #a86f4d !important;
+    color: #ffffff !important;
+  }
+  
+  .userDashPage.darkMode .primaryButton:hover,
+  .userDashPage.darkMode .nextButton:hover,
+  .userDashPage.darkMode .saveProfileButton:hover,
+  .userDashPage.darkMode .updatePasswordButton:hover,
+  .userDashPage.darkMode .refreshBookingsButton:hover,
+  .userDashPage.darkMode .showQrButton:hover {
+    background: #8f593c !important;
+  }
+  
+  .userDashPage.darkMode .detailButton,
+  .userDashPage.darkMode .outlineSmallButton,
+  .userDashPage.darkMode .contactUsButton,
+  .userDashPage.darkMode .studioPackageFooter button {
+    background: transparent !important;
+    border-color: #d39a72 !important;
+    color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .detailButton:hover,
+  .userDashPage.darkMode .outlineSmallButton:hover,
+  .userDashPage.darkMode .contactUsButton:hover,
+  .userDashPage.darkMode .studioPackageFooter button:hover {
+    background: rgba(211, 154, 114, 0.12) !important;
+  }
+  
+  /* Calendar */
+  
+  .userDashPage.darkMode .calendarDays button,
+  .userDashPage.darkMode .calendarDays span,
+  .userDashPage.darkMode .timeSlots button {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .calendarDays button.selectedDate,
+  .userDashPage.darkMode .timeSlots .selectedTime {
+    background: #a86f4d !important;
+    color: #ffffff !important;
+  }
+  
+  .userDashPage.darkMode .calendarDays button.blockedDate {
+    background: #1f2937 !important;
+    color: #64748b !important;
+  }
+  
+  /* Notices / status */
+  
+  .userDashPage.darkMode .packagesNotice {
+    background: #1e293b !important;
+    color: #e5e7eb !important;
+  }
+  
+  .userDashPage.darkMode .confirmedPill,
+  .userDashPage.darkMode .secureBox {
+    background: #064e3b !important;
+    color: #d1fae5 !important;
+  }
+  
+  .userDashPage.darkMode .booking-pending,
+  .userDashPage.darkMode .payment-pending {
+    background: #422006 !important;
+    color: #fed7aa !important;
+  }
+  
+  .userDashPage.darkMode .booking-confirmed,
+  .userDashPage.darkMode .payment-paid {
+    background: #064e3b !important;
+    color: #bbf7d0 !important;
+  }
+  
+  /* Switch still visible */
+  
+  .userDashPage.darkMode .switch span {
+    background: #0f172a !important;
+    border-color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .switch span::before {
+    background: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .switch input:checked + span {
+    background: #a86f4d !important;
+  }
+  
+  .userDashPage.darkMode .switch input:checked + span::before {
+    background: #ffffff !important;
+  }
+  /* =========================================================
+   SETTINGS PAGE DESIGN
+   ========================================================= */
+
+.profileOnlyGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.settingsPage {
+  width: 100%;
+  display: grid;
+  gap: 22px;
+  padding-bottom: 40px;
+}
+
+.settingsHeader {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 26px 30px;
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.settingsHeader h2 {
+  font-size: 30px;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.settingsHeader p {
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.saveSettingsButton {
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 14px;
+  background: #a86f4d;
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saveSettingsButton:hover {
+  background: #8f593c;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.settingsPanel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08);
+}
+
+.settingsPanelTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8a1d15;
+  margin-bottom: 18px;
+}
+
+.settingsPanelTitle h3 {
+  font-size: 18px;
+  color: #111827;
+  font-weight: 900;
+}
+
+.settingsPanelTitle p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.settingsList {
+  display: grid;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.settingsRow {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.settingsRow:last-child {
+  border-bottom: none;
+}
+
+.settingsRowIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f5eee9;
+  color: #a86f4d;
+  display: grid;
+  place-items: center;
+}
+
+.settingsRow strong {
+  display: block;
+  font-size: 14px;
+  color: #111827;
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+
+.settingsRow span {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.settingsRow select {
+  height: 38px;
+  min-width: 160px;
+  border: 1px solid #d1d5db;
+  border-radius: 11px;
+  padding: 0 12px;
+  background: #ffffff;
+  outline: none;
+}
+
+.settingsSmallButton,
+.deleteAccountButton {
+  height: 36px;
+  border: none;
+  border-radius: 11px;
+  padding: 0 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.settingsSmallButton {
+  background: #f5eee9;
+  color: #a86f4d;
+}
+
+.deleteAccountButton {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.dangerSettingsPanel {
+  grid-column: 1 / -1;
+  border-color: #fecaca;
+}
+
+.dangerSettingsPanel .settingsPanelTitle {
+  color: #b91c1c;
+}
+
+/* DARK MODE SUPPORT FOR SETTINGS */
+
+.userDashPage.darkMode .settingsHeader,
+.userDashPage.darkMode .settingsPanel,
+.userDashPage.darkMode .settingsList,
+.userDashPage.darkMode .settingsRow {
+  background: #111827 !important;
+  border-color: #334155 !important;
+  color: #e5e7eb !important;
+}
+
+.userDashPage.darkMode .settingsHeader h2,
+.userDashPage.darkMode .settingsPanelTitle h3,
+.userDashPage.darkMode .settingsRow strong {
+  color: #f8fafc !important;
+}
+
+.userDashPage.darkMode .settingsHeader p,
+.userDashPage.darkMode .settingsPanelTitle p,
+.userDashPage.darkMode .settingsRow span {
+  color: #cbd5e1 !important;
+}
+
+.userDashPage.darkMode .settingsRow select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.userDashPage.darkMode .settingsRowIcon {
+  background: #334155 !important;
+  color: #d39a72 !important;
+}
+
+@media (max-width: 1000px) {
+  .profileOnlyGrid,
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .settingsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .saveSettingsButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .settingsRow {
+    grid-template-columns: 1fr auto;
+  }
+
+  .settingsRowIcon {
+    display: none;
+  }
+
+  .settingsRow select {
+    min-width: 130px;
+  }
+}
+/* =========================================================
+   SETTINGS PAGE - RIGHT ALIGNED BUTTONS / CONTROLS
+   ========================================================= */
+
+/* Make every settings row align content properly */
+.settingsRow {
+  display: grid !important;
+  grid-template-columns: 42px 1fr auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+/* If row has no icon, keep text left and action right */
+.settingsRow:not(:has(.settingsRowIcon)) {
+  grid-template-columns: 1fr auto !important;
+}
+
+/* All controls/buttons stay on the right side */
+.settingsRow select,
+.settingsRow .switch,
+.settingsRow .settingsSmallButton,
+.settingsRow .deleteAccountButton,
+.settingsRow > button,
+.settingsRow > svg {
+  justify-self: end !important;
+  margin-left: auto !important;
+}
+
+/* Keep text area aligned left */
+.settingsRow > div:not(.settingsRowIcon) {
+  justify-self: start !important;
+}
+
+/* Standard small right-side buttons */
+.settingsSmallButton,
+.deleteAccountButton {
+  width: auto !important;
+  min-width: 72px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Logout button small */
+.settingsSmallButton {
+  background: #f5eee9 !important;
+  color: #a86f4d !important;
+}
+
+/* Delete button small */
+.deleteAccountButton {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+/* Hover effect */
+.settingsSmallButton:hover {
+  background: #ead8ce !important;
+}
+
+.deleteAccountButton:hover {
+  background: #fecaca !important;
+}
+
+/* Make selects same alignment and size */
+.settingsRow select {
+  width: 170px !important;
+  height: 34px !important;
+  font-size: 13px !important;
+}
+
+/* Make switches stay aligned with buttons */
+.settingsRow .switch {
+  margin-right: 0 !important;
+}
+
+/* Save settings button in header stays right */
+.settingsHeader {
+  align-items: center !important;
+}
+
+.saveSettingsButton {
+  margin-left: auto !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+}
+
+/* Dark mode support */
+.userDashPage.darkMode .settingsSmallButton {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.userDashPage.darkMode .deleteAccountButton {
+  background: #7f1d1d !important;
+  color: #fee2e2 !important;
+}
+
+/* Mobile alignment */
+@media (max-width: 700px) {
+  .settingsRow,
+  .settingsRow:not(:has(.settingsRowIcon)) {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .settingsRow select,
+  .settingsRow .switch,
+  .settingsRow .settingsSmallButton,
+  .settingsRow .deleteAccountButton,
+  .settingsRow > button,
+  .settingsRow > svg {
+    justify-self: start !important;
+    margin-left: 0 !important;
+  }
+
+  .settingsSmallButton,
+  .deleteAccountButton,
+  .settingsRow select {
+    width: fit-content !important;
+  }
+
+  .saveSettingsButton {
+    width: 100% !important;
+    justify-content: center !important;
+    margin-left: 0 !important;
+  }
+}
+/* =========================================================
+   MODERN STANDARD SETTINGS PAGE UI
+   Paste at the VERY BOTTOM of userDash.css
+   ========================================================= */
+
+   .settingsPage {
+    width: 100%;
+    display: grid;
+    gap: 24px;
+    padding-bottom: 42px;
+  }
+  
+  /* HEADER */
+  
+  .settingsHeader {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 20px !important;
+    padding: 24px 28px !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+  }
+  
+  .settingsHeader .sectionEyebrow {
+    display: inline-block !important;
+    margin-bottom: 8px !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #a86f4d !important;
+  }
+  
+  .settingsHeader h2 {
+    margin: 0 0 6px !important;
+    font-size: 30px !important;
+    line-height: 1.1 !important;
+    font-weight: 900 !important;
+    color: #111827 !important;
+  }
+  
+  .settingsHeader p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #6b7280 !important;
+  }
+  
+  .saveSettingsButton {
+    height: 40px !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: #a86f4d !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+  
+  .saveSettingsButton:hover {
+    background: #8f593c !important;
+  }
+  
+  /* GRID */
+  
+  .settingsGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+  }
+  
+  .settingsPanel {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 20px !important;
+    padding: 22px !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07) !important;
+  }
+  
+  /* PANEL TITLE */
+  
+  .settingsPanelTitle {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 18px !important;
+    color: #a86f4d !important;
+  }
+  
+  .settingsPanelTitle > svg {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 10px !important;
+    border-radius: 13px !important;
+    background: #f5eee9 !important;
+    color: #a86f4d !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .settingsPanelTitle h3 {
+    margin: 0 0 3px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: #111827 !important;
+  }
+  
+  .settingsPanelTitle p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    color: #6b7280 !important;
+  }
+  
+  /* LIST + ROWS */
+  
+  .settingsList {
+    display: grid !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+  
+  .settingsRow {
+    min-height: 72px !important;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+  }
+  
+  .settingsRow:last-child {
+    border-bottom: none !important;
+  }
+  
+  .settingsRow:hover {
+    background: #fafafa !important;
+  }
+  
+  .settingsRowIcon {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 13px !important;
+    background: #f5eee9 !important;
+    color: #a86f4d !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  
+  /* If the row has no icon, text takes icon + text space */
+  .settingsRow > div:first-child:not(.settingsRowIcon) {
+    grid-column: 1 / 3 !important;
+  }
+  
+  .settingsRow > .settingsRowIcon + div {
+    grid-column: 2 !important;
+  }
+  
+  .settingsRow strong {
+    display: block !important;
+    margin-bottom: 4px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    color: #111827 !important;
+  }
+  
+  .settingsRow span {
+    display: block !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    color: #6b7280 !important;
+  }
+  
+  /* RIGHT SIDE CONTROLS */
+  
+  .settingsRow select,
+  .settingsRow .switch,
+  .settingsRow .settingsSmallButton,
+  .settingsRow .deleteAccountButton,
+  .settingsRow > button,
+  .settingsRow > svg {
+    grid-column: 3 !important;
+    justify-self: end !important;
+    margin-left: auto !important;
+  }
+  
+  /* SELECT */
+  
+  .settingsRow select {
+    width: 170px !important;
+    height: 36px !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 11px !important;
+    padding: 0 12px !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    outline: none !important;
+  }
+  
+  .settingsRow select:focus {
+    border-color: #a86f4d !important;
+    box-shadow: 0 0 0 3px rgba(168, 111, 77, 0.14) !important;
+  }
+  
+  /* SWITCH */
+  
+  .settingsRow .switch {
+    width: 38px !important;
+    height: 22px !important;
+  }
+  
+  .settingsRow .switch span {
+    border: 2px solid #a86f4d !important;
+    background: #ffffff !important;
+  }
+  
+  .settingsRow .switch span::before {
+    width: 14px !important;
+    height: 14px !important;
+    left: 2px !important;
+    top: 2px !important;
+    background: #a86f4d !important;
+  }
+  
+  .settingsRow .switch input:checked + span {
+    background: #a86f4d !important;
+  }
+  
+  .settingsRow .switch input:checked + span::before {
+    transform: translateX(16px) !important;
+    background: #ffffff !important;
+  }
+  
+  /* SMALL BUTTONS */
+  
+  .settingsSmallButton,
+  .deleteAccountButton {
+    width: auto !important;
+    min-width: 72px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+  
+  .settingsSmallButton {
+    background: #f5eee9 !important;
+    color: #a86f4d !important;
+  }
+  
+  .settingsSmallButton:hover {
+    background: #ead8ce !important;
+  }
+  
+  .deleteAccountButton {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+  }
+  
+  .deleteAccountButton:hover {
+    background: #fecaca !important;
+  }
+  
+  /* DANGER ZONE */
+  
+  .dangerSettingsPanel {
+    grid-column: 1 / -1 !important;
+    border-color: #fecaca !important;
+  }
+  
+  .dangerSettingsPanel .settingsPanelTitle {
+    color: #b91c1c !important;
+  }
+  
+  .dangerSettingsPanel .settingsPanelTitle > svg {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+  }
+  
+  /* DARK MODE */
+  
+  .userDashPage.darkMode .settingsHeader,
+  .userDashPage.darkMode .settingsPanel,
+  .userDashPage.darkMode .settingsList,
+  .userDashPage.darkMode .settingsRow {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #e5e7eb !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  }
+  
+  .userDashPage.darkMode .settingsRow:hover {
+    background: #1f2937 !important;
+  }
+  
+  .userDashPage.darkMode .settingsHeader h2,
+  .userDashPage.darkMode .settingsPanelTitle h3,
+  .userDashPage.darkMode .settingsRow strong {
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .settingsHeader p,
+  .userDashPage.darkMode .settingsPanelTitle p,
+  .userDashPage.darkMode .settingsRow span {
+    color: #cbd5e1 !important;
+  }
+  
+  .userDashPage.darkMode .settingsPanelTitle > svg,
+  .userDashPage.darkMode .settingsRowIcon {
+    background: #334155 !important;
+    color: #d39a72 !important;
+  }
+  
+  .userDashPage.darkMode .settingsRow select {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .settingsSmallButton {
+    background: #334155 !important;
+    color: #f8fafc !important;
+  }
+  
+  .userDashPage.darkMode .settingsSmallButton:hover {
+    background: #475569 !important;
+  }
+  
+  .userDashPage.darkMode .deleteAccountButton {
+    background: #7f1d1d !important;
+    color: #fee2e2 !important;
+  }
+  
+  .userDashPage.darkMode .deleteAccountButton:hover {
+    background: #991b1b !important;
+  }
+  
+  .userDashPage.darkMode .dangerSettingsPanel {
+    border-color: #7f1d1d !important;
+  }
+  
+  .userDashPage.darkMode .dangerSettingsPanel .settingsPanelTitle > svg {
+    background: #7f1d1d !important;
+    color: #fee2e2 !important;
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 1100px) {
+    .settingsGrid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .settingsHeader {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+    }
+  
+    .saveSettingsButton {
+      width: 100% !important;
+    }
+  
+    .settingsRow {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+  
+    .settingsRowIcon {
+      display: none !important;
+    }
+  
+    .settingsRow > div:first-child:not(.settingsRowIcon),
+    .settingsRow > .settingsRowIcon + div {
+      grid-column: 1 !important;
+    }
+  
+    .settingsRow select,
+    .settingsRow .switch,
+    .settingsRow .settingsSmallButton,
+    .settingsRow .deleteAccountButton,
+    .settingsRow > button,
+    .settingsRow > svg {
+      grid-column: 1 !important;
+      justify-self: start !important;
+      margin-left: 0 !important;
+    }
+  
+    .settingsRow select {
+      width: 100% !important;
+    }
+  
+    .settingsSmallButton,
+    .deleteAccountButton {
+      min-width: 76px !important;
+    }
+  }

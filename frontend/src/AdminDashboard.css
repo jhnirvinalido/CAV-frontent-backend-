@@ -1,0 +1,696 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  .adminDashPage {
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #111827;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+  
+  /* SIDEBAR */
+  
+  .adminSidebar {
+    min-height: 100vh;
+    background: #111827;
+    color: #ffffff;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+  }
+  
+  .adminSidebarLogo {
+    padding: 0 12px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .adminDashLogo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 0.9;
+  }
+  
+  .adminDashLogo span {
+    color: #d9a47d;
+  }
+  
+  .adminSidebarLogo p {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #cbd5e1;
+    font-weight: 900;
+  }
+  
+  .adminNav {
+    display: grid;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  
+  .adminNav button,
+  .adminLogoutButton {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.2s ease;
+  }
+  
+  .adminNav button:hover,
+  .adminNav button.active {
+    background: #1f2937;
+    color: #ffffff;
+  }
+  
+  .adminNav svg,
+  .adminLogoutButton svg {
+    color: #d9a47d;
+  }
+  
+  .adminLogoutButton {
+    margin-top: auto;
+  }
+  
+  .adminLogoutButton:hover {
+    background: #7f1d1d;
+    color: #ffffff;
+  }
+  
+  /* MAIN */
+  
+  .adminMain {
+    padding: 28px;
+    overflow-x: hidden;
+  }
+  
+  .adminTopbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  
+  .adminEyebrow {
+    display: block;
+    color: #a86f4d;
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  
+  .adminTopbar h1 {
+    font-size: 32px;
+    line-height: 1.1;
+    color: #111827;
+    font-weight: 950;
+  }
+  
+  .adminTopbarActions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .adminSearchBox {
+    width: 340px;
+    height: 48px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.05);
+  }
+  
+  .adminSearchBox svg {
+    color: #6b7280;
+  }
+  
+  .adminSearchBox input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+  }
+  
+  .adminIconButton {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #111827;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.05);
+  }
+  
+  .adminProfileBox {
+    height: 48px;
+    padding: 0 14px 0 8px;
+    border-radius: 16px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.05);
+  }
+  
+  .adminAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #f5eee9;
+    color: #a86f4d;
+    display: grid;
+    place-items: center;
+  }
+  
+  .adminProfileBox strong {
+    display: block;
+    font-size: 13px;
+    color: #111827;
+  }
+  
+  .adminProfileBox span {
+    display: block;
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: capitalize;
+  }
+  
+  /* STATS */
+  
+  .adminStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  
+  .adminStatCard {
+    min-height: 132px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  }
+  
+  .adminStatIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  
+  .adminStatIcon.sales {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+  
+  .adminStatIcon.bookings {
+    background: #fef3c7;
+    color: #d97706;
+  }
+  
+  .adminStatIcon.sessions {
+    background: #dbeafe;
+    color: #2563eb;
+  }
+  
+  .adminStatIcon.stock {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  
+  .adminStatCard span {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 800;
+  }
+  
+  .adminStatCard strong {
+    display: block;
+    font-size: 25px;
+    color: #111827;
+    font-weight: 950;
+    margin: 5px 0;
+  }
+  
+  .adminStatCard p {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  
+  /* PANELS */
+  
+  .adminOverviewGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+  }
+  
+  .adminPanel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  }
+  
+  .adminPanelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .adminPanelHeader h2 {
+    font-size: 20px;
+    font-weight: 950;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  
+  .adminPanelHeader p {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  
+  .adminPanelHeader button,
+  .adminPanelActions button {
+    height: 36px;
+    border: none;
+    border-radius: 11px;
+    background: #f5eee9;
+    color: #a86f4d;
+    font-weight: 900;
+    padding: 0 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  .adminPanelActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .adminPanelActions .primaryAdminButton {
+    background: #a86f4d;
+    color: #ffffff;
+  }
+  
+  .adminMiniList {
+    display: grid;
+    gap: 12px;
+  }
+  
+  .adminMiniItem {
+    min-height: 68px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #f9fafb;
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .miniIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+  }
+  
+  .miniIcon.coffee {
+    background: #f5eee9;
+    color: #a86f4d;
+  }
+  
+  .miniIcon.camera {
+    background: #dbeafe;
+    color: #2563eb;
+  }
+  
+  .adminMiniItem strong {
+    display: block;
+    font-size: 14px;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  
+  .adminMiniItem span {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  
+  .adminMiniItem b {
+    font-size: 14px;
+    color: #111827;
+  }
+  
+  /* STATUS */
+  
+  .adminStatus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 950;
+    white-space: nowrap;
+  }
+  
+  .adminStatus.paid,
+  .adminStatus.completed,
+  .adminStatus.in-stock {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  
+  .adminStatus.pending,
+  .adminStatus.low-stock {
+    background: #ffedd5;
+    color: #c2410c;
+  }
+  
+  .adminStatus.confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  
+  /* TABLE */
+  
+  .adminTableWrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .adminTable {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+  }
+  
+  .adminTable th {
+    background: #f9fafb;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .adminTable td {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .adminTable tr:hover td {
+    background: #f9fafb;
+  }
+  
+  /* INVENTORY */
+  
+  .adminStockAlertGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .adminStockAlert {
+    min-height: 76px;
+    border-radius: 18px;
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .adminStockAlert strong {
+    color: #9a3412;
+  }
+  
+  .adminStockAlert p {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  
+  .inventoryCardsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  
+  .inventoryCard {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+  }
+  
+  .inventoryCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  
+  .inventoryIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #f5eee9;
+    color: #a86f4d;
+    display: grid;
+    place-items: center;
+  }
+  
+  .inventoryCard h3 {
+    font-size: 18px;
+    font-weight: 950;
+    color: #111827;
+    margin-bottom: 5px;
+  }
+  
+  .inventoryCard p {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  
+  .stockProgressInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #6b7280;
+    margin-bottom: 9px;
+  }
+  
+  .stockProgress {
+    width: 100%;
+    height: 10px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  
+  .stockProgress div {
+    height: 100%;
+    background: #a86f4d;
+    border-radius: 999px;
+  }
+  
+  .stockUpdateButton {
+    width: 100%;
+    height: 38px;
+    border: none;
+    border-radius: 12px;
+    background: #f5eee9;
+    color: #a86f4d;
+    font-weight: 950;
+    cursor: pointer;
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 1200px) {
+    .adminStatsGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .inventoryCardsGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .adminTopbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .adminTopbarActions {
+      width: 100%;
+    }
+  
+    .adminSearchBox {
+      flex: 1;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .adminDashPage {
+      grid-template-columns: 1fr;
+    }
+  
+    .adminSidebar {
+      position: static;
+      min-height: auto;
+    }
+  
+    .adminMain {
+      padding: 20px;
+    }
+  
+    .adminOverviewGrid,
+    .adminStockAlertGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .adminTopbarActions {
+      flex-wrap: wrap;
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .adminStatsGrid,
+    .inventoryCardsGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .adminTopbar h1 {
+      font-size: 26px;
+    }
+  
+    .adminSearchBox {
+      width: 100%;
+      flex: unset;
+    }
+  
+    .adminProfileBox {
+      width: 100%;
+    }
+  
+    .adminPanelHeader {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .adminPanelActions {
+      width: 100%;
+    }
+  
+    .adminPanelActions button {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+  /* EDITABLE STATUS DROPDOWNS */
+
+.adminStatusSelect {
+  min-width: 118px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 950;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  text-align: center;
+  text-align-last: center;
+}
+
+.adminStatusSelect:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.adminStatusSelect.pending {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.adminStatusSelect.confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.adminStatusSelect.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.adminStatusSelect.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.adminStatusSelect:hover {
+  filter: brightness(0.97);
+}
